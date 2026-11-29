@@ -82,6 +82,8 @@ void initCounter()
         }
     }
 
+
+    //loop for print the array
     for (int i = 0; i < count; i++)
     {
         printf(" ");
