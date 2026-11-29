@@ -2,11 +2,6 @@
 #include <string.h>
 #include <stdint.h>
 #include <stdlib.h>
-
-
-int main(){
-    for (int i =0; i<95;i++)
-    {
-        printf("+");
-    }
-}
+#define TAPE_SIZE 64
+#define MIN_ARGUMENTS 2
+#define MIN_CAPACITY 100

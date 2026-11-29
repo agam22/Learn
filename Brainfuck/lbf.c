@@ -1,14 +1,7 @@
-#include <stdio.h>
-#include <string.h>
-#include <stdint.h>
-#include <stdlib.h>
-#define TAPE_SIZE 64
-#define MIN_ARGUMENTS 2
-#define MIN_CAPACITY 100
+#include <lbf.h>
 
 int main(int argc, char *argv[])
 {
-
     if (argc < MIN_ARGUMENTS)
     {
         printf("Not enough arguments");
@@ -46,6 +39,11 @@ int main(int argc, char *argv[])
         i++;
         counter++;
     }
+    if (fclose(fptr) != 0)
+    {
+        perror("Error closing file");
+        return 1;
+    }
     while (j < counter)
     {
         ch = buffer[j];
@@ -55,7 +53,7 @@ int main(int argc, char *argv[])
         case '>':
             if (p == 63)
             {
-              //  printf("%d" , p);
+                //  printf("%d" , p);
                 p = 0;
             }
             else
