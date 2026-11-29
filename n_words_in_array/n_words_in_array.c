@@ -7,7 +7,7 @@
 #define ENDOFLINE '\n'
 #define TARGET_CHAR 'n'
 #define SEC_TARGAT_CHAR 'N'
-#define MAX_STRINGS 10
+#define INIT_MAX_STRINGS 10
 #define INIT_LINE_LENGTH 10
 #define INIT_WORD_SIZE 50
 #define BACK_SLASH '\\'
@@ -15,6 +15,9 @@
 #define NEWLINE 'n'
 
 void initCounter();
+int searchInArray(char *, char **, int);
+void initArray(int *, int);
+void initArray(int *, int);
 
 int main()
 {
@@ -23,21 +26,30 @@ int main()
 
 void initCounter()
 {
+    int *numOfOcc = malloc(INIT_MAX_STRINGS * sizeof(int));
     int lineCapacity = INIT_LINE_LENGTH;
-    int wordsCapacity = 10;
-    int inWordCapacity = 10;
+    int wordsCapacity = INIT_MAX_STRINGS;
+    int inWordCapacity = INIT_MAX_STRINGS;
     int count = 0;
+    int index = 0;
     int usage = 0;
     char *line = malloc(INIT_LINE_LENGTH * sizeof(char));
-    // read input from the user
+    char *tempWord = malloc(INIT_WORD_SIZE * sizeof(char));
+    int uniqueWords = 0;
+
+    initArray(numOfOcc, INIT_MAX_STRINGS);
+
     printf("enter a string: %c", ENDOFLINE);
     while (1)
     {
         line[usage] = getchar();
-        if (line[usage] == '\n' || line[usage] == EOF)
+        if (usage >= 3)
         {
-            line[usage] = '\0';
-            break;
+            if (line[usage - 1] == 'd' && line[usage - 2] == 'n' && line[usage - 3] == 'e')
+            {
+                line[usage] = '\0';
+                break;
+            }
         }
         usage++;
         if (usage >= lineCapacity)
@@ -53,8 +65,8 @@ void initCounter()
         if (
             ((line[i - 1] == ENDOFLINE || line[i - 1] == ' ') && line[i] == TARGET_CHAR && line[i] != ENDOFSTRING) ||
             (i == 0 && line[0] == TARGET_CHAR) ||
-            (line[i - 1] == BACK_SLASH && (line[i] == NEWLINE || line[i] == TAB)&&line[i+1]==TARGET_CHAR))
-        //   if ( (line[i]==ENDOFLINE || line[i] == ' ' ) && line[i + 1] == TARGET_CHAR && line[i] != ENDOFSTRING || (i==0 &&  line[0]== TARGET_CHAR) || (line[i-1]==BACK_SLASH && (line[i]==TAB||line[i]==NEWLINE) &&line[i+1]==TARGET_CHAR) )
+            (line[i - 1] == BACK_SLASH && (line[i] == NEWLINE || line[i] == TAB) && line[i + 1] == TARGET_CHAR))
+
         {
             if (count >= wordsCapacity)
             { // checks if we need to extend our words array
@@ -62,34 +74,77 @@ void initCounter()
                 output = realloc(output, wordsCapacity * sizeof(*output));
             }
             // i++;
-            int j = 0;                                                                                                                                       // index to iterate the word itself
-            output[count] = malloc(INIT_WORD_SIZE * sizeof(char));                                                                                           // allocate space for the word
-            while (line[i] != ' ' && line[i]!=TAB&& line[i] != ENDOFLINE && line[i] != ENDOFSTRING && !(line[i] == '\\' &&  line[i + 1] == NEWLINE)) // put the word which starts with n in the output array
+            int j = 0; // index to iterate the word itself
+            inWordCapacity = INIT_WORD_SIZE;
+            output[count] = malloc(INIT_WORD_SIZE * sizeof(char)); // allocate space for the wor
+            tempWord = malloc(INIT_WORD_SIZE * sizeof(char));
+
+            while (line[i] != ' ' && line[i] != TAB && line[i] != ENDOFLINE && line[i] != ENDOFSTRING && !(line[i] == '\\' && line[i + 1] == NEWLINE)) // put the word which starts with n in the output array
             {
-                // printf("%c\n" , line[i]);
-                if (j >= inWordCapacity) // checks if the size of the word is too big and we need to extend it
+                if (j + 1 >= inWordCapacity) // checks if the size of the word is too big and we need to extend it
                 {
                     inWordCapacity *= 2;
                     output[count] = realloc(output[count], inWordCapacity);
+                    numOfOcc = realloc(numOfOcc, inWordCapacity * sizeof(int));
+                    tempWord = realloc(tempWord, inWordCapacity);
                 }
-                if (line[i-1]!=BACK_SLASH)
-                output[count][j++] = line[i]; // put the letters inside the array
-                printf("output[%d][%d] = %c\n", count, j - 1, line[i]);
+                if (line[i - 1] != BACK_SLASH)
+                {
+                    tempWord[j++] = line[i];
+                }
                 i++;
             }
-            output[count][j] = ENDOFSTRING; // put the end of string
-            count++;                        // mark that one word has been added
+            tempWord[j] = ENDOFSTRING;
+            index = searchInArray(tempWord, output, count);
+            if (index >= 0)
+            {
+                numOfOcc[index]++;
+                free(output[count]);
+            }
+            else
+            {
+                strcpy(output[count], tempWord);
+                numOfOcc[count] = 1;
+                count++;
+            }
+            free(tempWord);
         }
     }
-
-
-    //loop for print the array
+    printf(" count is : %d\n", count);
     for (int i = 0; i < count; i++)
     {
-        printf(" ");
-        printf("%s", output[i]);
+        printf("  the word is: %s and occours: %d times \n  ", output[i], numOfOcc[i]);
     }
 
     free(line);
     free(output);
+    free(numOfOcc);
+}
+
+int searchInArray(char *word, char **array, int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        if (strcmp(word, array[i]) == 0)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void initArray(int *array, int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        array[i] = 0;
+    }
+}
+
+void printArray(char *array, int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        printf("%c", array[i]);
+    }
 }

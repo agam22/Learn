@@ -55,6 +55,7 @@ int main(int argc, char *argv[])
         case '>':
             if (p == 63)
             {
+                
                 p = 0;
             }
             else

@@ -53,8 +53,8 @@ void initCounter()
         if (
             ((line[i - 1] == ENDOFLINE || line[i - 1] == ' ') && line[i] == TARGET_CHAR && line[i] != ENDOFSTRING) ||
             (i == 0 && line[0] == TARGET_CHAR) ||
-            (line[i - 1] == BACK_SLASH && (line[i] == NEWLINE || line[i] == TAB)&&line[i+1]==TARGET_CHAR))
-        //   if ( (line[i]==ENDOFLINE || line[i] == ' ' ) && line[i + 1] == TARGET_CHAR && line[i] != ENDOFSTRING || (i==0 &&  line[0]== TARGET_CHAR) || (line[i-1]==BACK_SLASH && (line[i]==TAB||line[i]==NEWLINE) &&line[i+1]==TARGET_CHAR) )
+            (line[i - 1] == BACK_SLASH && (line[i] == NEWLINE || line[i] == TAB) && line[i + 1] == TARGET_CHAR))
+
         {
             if (count >= wordsCapacity)
             { // checks if we need to extend our words array
@@ -62,18 +62,17 @@ void initCounter()
                 output = realloc(output, wordsCapacity * sizeof(*output));
             }
             // i++;
-            int j = 0;                                                                                                                                       // index to iterate the word itself
-            output[count] = malloc(INIT_WORD_SIZE * sizeof(char));                                                                                           // allocate space for the word
-            while (line[i] != ' ' && line[i]!=TAB&& line[i] != ENDOFLINE && line[i] != ENDOFSTRING && !(line[i] == '\\' &&  line[i + 1] == NEWLINE)) // put the word which starts with n in the output array
+            int j = 0;                                                                                                                                 // index to iterate the word itself
+            output[count] = malloc(INIT_WORD_SIZE * sizeof(char));                                                                                     // allocate space for the word
+            while (line[i] != ' ' && line[i] != TAB && line[i] != ENDOFLINE && line[i] != ENDOFSTRING && !(line[i] == '\\' && line[i + 1] == NEWLINE)) // put the word which starts with n in the output array
             {
-                // printf("%c\n" , line[i]);
                 if (j >= inWordCapacity) // checks if the size of the word is too big and we need to extend it
                 {
                     inWordCapacity *= 2;
                     output[count] = realloc(output[count], inWordCapacity);
                 }
-                if (line[i-1]!=BACK_SLASH)
-                output[count][j++] = line[i]; // put the letters inside the array
+                if (line[i - 1] != BACK_SLASH)
+                    output[count][j++] = line[i]; // put the letters inside the array
                 printf("output[%d][%d] = %c\n", count, j - 1, line[i]);
                 i++;
             }
@@ -82,8 +81,7 @@ void initCounter()
         }
     }
 
-
-    //loop for print the array
+    
     for (int i = 0; i < count; i++)
     {
         printf(" ");
