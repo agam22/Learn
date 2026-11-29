@@ -1,23 +1,4 @@
-#include <stdio.h>
-#include <string.h>
-#include <stdint.h>
-#include <stdlib.h>
-
-#define ENDOFSTRING '\0'
-#define ENDOFLINE '\n'
-#define TARGET_CHAR 'n'
-#define SEC_TARGAT_CHAR 'N'
-#define INIT_MAX_STRINGS 10
-#define INIT_LINE_LENGTH 10
-#define INIT_WORD_SIZE 50
-#define BACK_SLASH '\\'
-#define TAB '\t'
-#define NEWLINE 'n'
-
-void initCounter();
-int searchInArray(char *, char **, int);
-void initArray(int *, int);
-void initArray(int *, int);
+#include <n_words_in_array.h>
 
 int main()
 {
@@ -26,6 +7,16 @@ int main()
 
 void initCounter()
 {
+    const char ENDOFSTRING = '\0';
+    const char ENDOFLINE = '\n';
+    const char TARGET_CHAR = 'n';
+    const int INIT_MAX_STRINGS = 10;
+    const int INIT_LINE_LENGTH = 10;
+    const int INIT_WORD_SIZE = 50;
+    const char TAB = '\t';
+    const char NEWLINE = 'n';
+    const char space = ' ';
+
     int *numOfOcc = malloc(INIT_MAX_STRINGS * sizeof(int));
     int lineCapacity = INIT_LINE_LENGTH;
     int wordsCapacity = INIT_MAX_STRINGS;
@@ -62,8 +53,9 @@ void initCounter()
     char **output = malloc(wordsCapacity * sizeof(*output));
     for (int i = 0; i < strnlen(line, usage); i++)
     {
+        //looks for begining for a word
         if (
-            ((line[i - 1] == ENDOFLINE || line[i - 1] == ' ') && line[i] == TARGET_CHAR && line[i] != ENDOFSTRING) ||
+            ((line[i - 1] == ENDOFLINE || line[i - 1] == space) && line[i] == TARGET_CHAR && line[i] != ENDOFSTRING) ||
             (i == 0 && line[0] == TARGET_CHAR) ||
             (line[i - 1] == BACK_SLASH && (line[i] == NEWLINE || line[i] == TAB) && line[i + 1] == TARGET_CHAR))
 
@@ -73,7 +65,6 @@ void initCounter()
                 wordsCapacity *= 2;
                 output = realloc(output, wordsCapacity * sizeof(*output));
             }
-            // i++;
             int j = 0; // index to iterate the word itself
             inWordCapacity = INIT_WORD_SIZE;
             output[count] = malloc(INIT_WORD_SIZE * sizeof(char)); // allocate space for the wor
@@ -95,7 +86,12 @@ void initCounter()
                 i++;
             }
             tempWord[j] = ENDOFSTRING;
-            index = searchInArray(tempWord, output, count);
+            index = searchInArray(tempWord, output, count); 
+            /*
+            when a new word founded, we need to decide whether  we have already seen it or not.
+            if we do , then update the number of occurrences, and find the index using search array function.
+            otherwise, put it in a new cell in the array
+            **/
             if (index >= 0)
             {
                 numOfOcc[index]++;
@@ -138,13 +134,5 @@ void initArray(int *array, int size)
     for (int i = 0; i < size; i++)
     {
         array[i] = 0;
-    }
-}
-
-void printArray(char *array, int size)
-{
-    for (int i = 0; i < size; i++)
-    {
-        printf("%c", array[i]);
     }
 }

@@ -55,7 +55,7 @@ int main(int argc, char *argv[])
         case '>':
             if (p == 63)
             {
-                
+              //  printf("%d" , p);
                 p = 0;
             }
             else
