@@ -2,16 +2,17 @@
 #include <string.h>
 #include <stdint.h>
 #include <stdlib.h>
-
 #define TAPE_SIZE 64
+#define MIN_ARGUMENTS 2
+#define MIN_CAPACITY 100
 
 int main(int argc, char *argv[])
 {
 
-    if (argc < 2)
+    if (argc < MIN_ARGUMENTS)
     {
         printf("Not enough arguments");
-        return 0;   
+        return 0;
     }
 
     FILE *fptr = fopen(argv[1], "r");
@@ -25,7 +26,7 @@ int main(int argc, char *argv[])
     int ch = '\0';
     int p = 0;
     int counter = 0;
-    int capacity = 100;
+    int capacity = MIN_CAPACITY;
     char *buffer = malloc(capacity);
 
     for (int k = 0; k < TAPE_SIZE; k++)
@@ -88,7 +89,7 @@ int main(int argc, char *argv[])
         perror("Error closing file");
         return 1;
     }
-    
+
     free(buffer);
     return 0;
 }
