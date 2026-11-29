@@ -52,7 +52,7 @@ int main(int argc, char *argv[])
         switch (ch)
         {
         case '>':
-            if (p == 62)
+            if (p == 63)
             {
                 p = 0;
             }
