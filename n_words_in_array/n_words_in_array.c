@@ -53,7 +53,7 @@ void initCounter()
     char **output = malloc(wordsCapacity * sizeof(*output));
     for (int i = 0; i < strnlen(line, usage); i++)
     {
-        //looks for begining for a word
+        //looks for begining for a target word
         if (
             ((line[i - 1] == ENDOFLINE || line[i - 1] == space) && line[i] == TARGET_CHAR && line[i] != ENDOFSTRING) ||
             (i == 0 && line[0] == TARGET_CHAR) ||
