@@ -2,7 +2,7 @@
 
 int main(int argc, char *argv[])
 {
-    if (argc < MIN_ARGUMENTS)
+    if (argc != REQUIED_ARGUMENTS)
     {
         printf("Not enough arguments");
         return 0;
